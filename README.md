@@ -4,7 +4,7 @@
 
 `baton-celigo` is a connector for Baton built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It works with Celigo API.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Prerequisites
 
@@ -28,14 +28,13 @@ baton resources
 ## docker
 
 ```
-docker run --rm -v $(pwd):/out -e BATON_CELIGO_ACCESS_TOKEN=token -e BATON_REGION=eu ghcr.io/conductorone/baton-celigo:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
+docker run --rm -v $(pwd):/out -e BATON_CELIGO_ACCESS_TOKEN=token -e BATON_REGION=eu public.ecr.aws/conductorone/baton-celigo:latest -f "/out/sync.c1z"
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-celigo/cmd/baton-celigo@main
 
 BATON_CELIGO_ACCESS_TOKEN=token BATON_REGION=eu baton-celigo
